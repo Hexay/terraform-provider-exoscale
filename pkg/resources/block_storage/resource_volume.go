@@ -231,7 +231,7 @@ func (r *ResourceVolume) Create(ctx context.Context, req resource.CreateRequest,
 		}
 	}
 
-	op, err := utils.WaitOperation(ctx, client)(client.CreateBlockStorageVolume(ctx, request))
+	id, err := utils.WaitCreate(ctx, client, req, resp)(client.CreateBlockStorageVolume(ctx, request))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Unable to create Volume",
@@ -240,15 +240,7 @@ func (r *ResourceVolume) Create(ctx context.Context, req resource.CreateRequest,
 		return
 	}
 
-	plan.ID = types.StringValue(op.Reference.ID.String())
-	id, err := exoscale.ParseUUID(plan.ID.ValueString())
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"unable to parse volume ID",
-			err.Error(),
-		)
-		return
-	}
+	plan.ID = types.StringValue(id.String())
 
 	// Update computed attributes before saving the state.
 	// Compute attributes cannot be undefined in the state, but may be null.

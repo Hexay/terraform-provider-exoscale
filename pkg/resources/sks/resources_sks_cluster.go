@@ -623,13 +623,13 @@ func (r *ResourceCluster) Create(ctx context.Context, req resource.CreateRequest
 		}
 	}
 
-	op, err := utils.WaitOperation(ctx, client)(client.CreateSKSCluster(ctx, createReq))
+	id, err := utils.WaitCreate(ctx, client, req, resp)(client.CreateSKSCluster(ctx, createReq))
 	if err != nil {
 		resp.Diagnostics.AddError("API returned an error when creating SKS cluster", err.Error())
 		return
 	}
 
-	plan.ID = types.StringValue(op.Reference.ID.String())
+	plan.ID = types.StringValue(id.String())
 
 	tflog.Debug(ctx, "create finished successfully", map[string]any{"id": plan.ID.ValueString()})
 

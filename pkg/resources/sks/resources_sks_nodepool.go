@@ -711,13 +711,13 @@ func (r *ResourceNodepool) Create(ctx context.Context, req resource.CreateReques
 		return
 	}
 
-	op, err := utils.WaitOperation(ctx, client)(client.CreateSKSNodepool(ctx, cluster.ID, createReq))
+	id, err := utils.WaitCreate(ctx, client, req, resp)(client.CreateSKSNodepool(ctx, cluster.ID, createReq))
 	if err != nil {
 		resp.Diagnostics.AddError("API returned an error when creating SKS nodepool", err.Error())
 		return
 	}
 
-	plan.ID = types.StringValue(op.Reference.ID.String())
+	plan.ID = types.StringValue(id.String())
 
 	tflog.Debug(ctx, "create finished successfully", map[string]any{"id": plan.ID.ValueString()})
 

@@ -5,6 +5,7 @@
 BUG FIXES:
 
 - `exoscale_block_storage_volume_snapshot`: a snapshot deleted outside of Terraform is now removed from the state, it used to make every plan fail.
+- `exoscale_sks_cluster`, `exoscale_sks_nodepool`, `exoscale_nlb`, `exoscale_block_storage_volume`: when a creation times out or fails half-way, the resource is now kept in the state as tainted, it used to be left running without Terraform knowing about it.
 
 IMPROVEMENTS:
 

@@ -207,13 +207,13 @@ func (r *Resource) Create(ctx context.Context, req resource.CreateRequest, resp 
 		request.Labels = labels
 	}
 
-	operation, err := utils.WaitOperation(ctx, client)(client.CreateLoadBalancer(ctx, request))
+	id, err := utils.WaitCreate(ctx, client, req, resp)(client.CreateLoadBalancer(ctx, request))
 	if err != nil {
 		resp.Diagnostics.AddError("API returned an error when creating NLB", err.Error())
 		return
 	}
 
-	nlb, err := client.GetLoadBalancer(ctx, operation.Reference.ID)
+	nlb, err := client.GetLoadBalancer(ctx, id)
 	if err != nil {
 		resp.Diagnostics.AddError("API returned an error while fetching the created NLB", err.Error())
 		return
